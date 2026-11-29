@@ -262,7 +262,7 @@ export default function Progresso() {
                       {formatDuration(s.duracao_seg ?? 0)}
                     </Txt>
                     <Txt variant="tiny">
-                      {s.series} séries · {formatKg(Math.round(s.volume_kg))} kg
+                      {s.exercicios} {s.exercicios === 1 ? "exercício" : "exercícios"} · {s.series} séries
                     </Txt>
                   </View>
                 </Row>

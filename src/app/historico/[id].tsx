@@ -52,7 +52,7 @@ export default function HistoricoDetalhe() {
         <Row gap={spacing.lg}>
           <Stat label="duração" value={formatDuration(detail.session.duracao_seg ?? 0)} />
           <Stat label="kcal" value={String(Math.round(detail.session.kcal ?? 0))} color={colors.warning} />
-          <Stat label="volume" value={formatKg(Math.round(stats.volumeKg))} unit="kg" color={colors.accent} />
+          <Stat label="séries" value={String(stats.series)} color={colors.accent} />
         </Row>
       </Card>
       {detail.exercises.map(({ item, sets }, i) => {

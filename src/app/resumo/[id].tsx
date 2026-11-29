@@ -101,7 +101,7 @@ export default function Resumo() {
           />
         </Row>
         <Row gap={spacing.lg} style={{ marginTop: spacing.sm }}>
-          <Stat label="volume levantado" value={formatKg(Math.round(stats.volumeKg))} unit="kg" color={colors.accent} />
+          <Stat label="exercícios" value={String(stats.exercicios)} color={colors.accent} />
           <Stat label="séries" value={String(stats.series)} />
           <Stat label="repetições" value={String(stats.reps)} />
         </Row>

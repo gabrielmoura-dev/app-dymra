@@ -19,22 +19,15 @@ function region(ex: Exercise): 'inferior' | 'superior' | null {
 }
 
 /**
- * Séries de aquecimento para um exercício com a carga de trabalho `pesoKg`:
- * 1×12 com ~50% e, a partir de 30 kg, mais 1×6 com ~75%.
+ * Uma série de aquecimento para um exercício com a carga de trabalho `pesoKg`: 1×12 com ~50%.
  * Sem carga conhecida (primeira vez): 1×12 leve, a pessoa escolhe o peso.
  */
 export function warmupSetsFor(pesoKg: number | null, passoKg: number): WarmupSet[] {
   if (pesoKg == null || pesoKg <= 0) return [{ pesoKg: null, reps: 12 }];
   const step = passoKg > 0 ? passoKg : 2.5;
   if (pesoKg < step * 2) return [];
-  const sets: WarmupSet[] = [];
   const leve = roundToStep(pesoKg * 0.5, step);
-  if (leve < pesoKg) sets.push({ pesoKg: leve, reps: 12 });
-  if (pesoKg >= 30) {
-    const medio = roundToStep(pesoKg * 0.75, step);
-    if (medio < pesoKg && medio > leve) sets.push({ pesoKg: medio, reps: 6 });
-  }
-  return sets;
+  return leve < pesoKg ? [{ pesoKg: leve, reps: 12 }] : [];
 }
 
 /**

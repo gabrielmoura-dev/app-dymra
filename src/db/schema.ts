@@ -141,6 +141,12 @@ const MIGRATIONS: string[] = [
     criado_em TEXT NOT NULL
   );
   `,
+  // "Val" passa a ser "Valentina" (nome do perfil e fichas criadas no celular).
+  `
+  UPDATE profile SET nome = 'Valentina' WHERE nome = 'Val';
+  UPDATE custom_programs SET nome = 'Ficha de Valentina' WHERE nome = 'Ficha de Val';
+  UPDATE custom_programs SET dono = 'Valentina' WHERE dono = 'Val';
+  `,
 ];
 
 export const DATABASE_VERSION = MIGRATIONS.length;

@@ -51,10 +51,8 @@ describe('gerador de ficha', () => {
 
 describe('aquecimento', () => {
   it('50% x12 e, acima de 30 kg, 75% x6', () => {
-    expect(warmupSetsFor(40, 5)).toEqual([
-      { pesoKg: 20, reps: 12 },
-      { pesoKg: 30, reps: 6 },
-    ]);
+    expect(warmupSetsFor(40, 5)).toEqual([{ pesoKg: 20, reps: 12 }]);
+    expect(warmupSetsFor(80, 5)).toEqual([{ pesoKg: 40, reps: 12 }]);
     expect(warmupSetsFor(20, 5)).toEqual([{ pesoKg: 10, reps: 12 }]);
   });
   it('sem carga conhecida sugere série leve; carga muito baixa dispensa', () => {
